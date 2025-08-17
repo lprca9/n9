@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>أعمال التحول الرقمي في الموارد البشرية</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap');
+
+    :root{
+      --primary:#00509e;
+      --secondary:#003366;
+      --accent:#00a8f3;
+      --glow:rgba(0,168,243,.55);
+      --bg:#0a192f;
+      --card:#112240;
+      --text:#ccd6f6;
+      --white:#fff;
+      --ring:0 0 0 3px rgba(0,168,243,.35);
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:'Tajawal',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height:1.7;
+      overflow-x:hidden;
+      min-height:100dvh;
+    }
+
+    /* ====== Animated gradient background layer ====== */
+    .bg-animated{
+      position: fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(1200px 600px at 120% -20%, rgba(65,160,199,.25), transparent 60%),
+        radial-gradient(800px 500px at -10% 120%, rgba(0,80,158,.18), transparent 60%),
+        linear-gradient(180deg, #091a2e 0%, #0a192f 60%, #081627 100%);
+      filter: saturate(110%);
+      animation: hueShift 18s ease-in-out infinite;
+    }
+    @keyframes hueShift{
+      0%,100%{filter:hue-rotate(0deg) saturate(110%)}
+      50%{filter:hue-rotate(-12deg) saturate(125%)}
+    }
+
+    /* Particles canvas sits between bg and content */
+    #particles-js{position:fixed; inset:0; z-index:-1}
+
+    .container{max-width:1120px;margin-inline:auto;padding-inline:20px;position:relative;z-index:1}
+
+    /* ====== Header ====== */
+    .main-header{
+      padding-block:4.5rem 2rem;
+      text-align:center;
+      display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:1rem; min-height:300px;
+    }
+    .creator-chip{
+      position:absolute; top:18px; left:20px;
+      padding:.35rem .9rem; font-weight:600; font-size:.95rem; color:var(--white);
+      border:1px solid rgba(255,255,255,.22); border-radius:999px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      backdrop-filter: blur(6px);
+      box-shadow:0 10px 25px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.06);
+    }
+    .title{
+      font-weight:800; font-size:clamp(2.1rem, 3.5vw + .8rem, 3.2rem);
+      letter-spacing:.2px; line-height:1.15;
+      background: linear-gradient(90deg, #e6f1ff 0%, #cde9ff 35%, #7fd0ff 65%, #e6f1ff 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+      filter: drop-shadow(0 6px 18px rgba(0,168,243,.08));
+      animation: slideFade .9s cubic-bezier(.2,.7,.2,1) both;
+    }
+    .subtitle{
+      max-width:760px; margin-inline:auto; color:var(--text);
+      font-size:clamp(1.05rem, .8vw + .8rem, 1.25rem);
+      opacity:.0; transform:translateY(8px);
+      animation: slideFade .9s .12s both;
+    }
+    .underline{
+      width:94px;height:4px;border-radius:2px;margin:.85rem auto 0;
+      background:linear-gradient(90deg, var(--accent), var(--primary));
+      box-shadow:0 0 24px var(--glow);
+      opacity:0; transform:translateY(6px);
+      animation: slideFade .9s .22s both;
+    }
+    @keyframes slideFade{
+      from{opacity:0; transform:translateY(18px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    /* ====== Section Headings ====== */
+    .section-title{
+      text-align:center; margin:3.2rem 0 2.2rem;
+      font-size:clamp(1.6rem, 1.2vw + 1rem, 2.1rem); font-weight:800; color:#e6f1ff;
+      position:relative;
+    }
+    .section-title::after{
+      content:""; display:block; width:84px; height:4px; border-radius:2px;
+      background:linear-gradient(90deg, var(--accent), var(--primary));
+      margin:.6rem auto 0; box-shadow:0 0 20px var(--glow);
+    }
+
+    /* ====== About box ====== */
+    .about{
+      border:1px solid rgba(0,168,243,.35);
+      background:linear-gradient(180deg, rgba(0,168,243,.06), rgba(0,0,0,.0));
+      box-shadow: 0 0 30px rgba(0,168,243,.12);
+      border-radius:16px; padding:2.2rem; text-align:center; margin-bottom:2.6rem;
+      animation: slideFade .8s .08s both;
+    }
+    .about p{max-width:860px;margin:0 auto;font-size:1.1rem}
+
+    /* ====== Projects grid ====== */
+    .grid{
+      display:grid; gap:1.6rem;
+      grid-template-columns: repeat(auto-fit,minmax(290px,1fr));
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,168,243,.24);
+      border-radius:16px; padding:1.6rem 1.5rem;
+      display:flex; flex-direction:column; gap:.85rem;
+      transform:translateY(40px) scale(.98);
+      opacity:0;
+      animation: cardIn .7s both;
+    }
+    @keyframes cardIn{
+      to{opacity:1; transform:translateY(0) scale(1)}
+    }
+    /* Stagger */
+    .card:nth-child(1){animation-delay:.05s}
+    .card:nth-child(2){animation-delay:.12s}
+    .card:nth-child(3){animation-delay:.18s}
+    .card:nth-child(4){animation-delay:.24s}
+    .card:nth-child(5){animation-delay:.30s}
+    .card:nth-child(6){animation-delay:.36s}
+    .card:nth-child(7){animation-delay:.42s}
+    .card:nth-child(8){animation-delay:.48s}
+
+    .icon{
+      font-size:2.2rem; color:var(--accent);
+      text-shadow:0 0 18px var(--glow);
+    }
+    .card h3{font-size:1.25rem;color:#e6f1ff}
+    .card p{font-size:1rem;color:var(--text);opacity:.95}
+
+    .btn{
+      margin-top:auto; display:inline-flex; align-items:center; justify-content:center; gap:.5rem;
+      text-decoration:none; user-select:none;
+      padding:.78rem 1.05rem; border-radius:10px; font-weight:800; letter-spacing:.2px;
+      background:linear-gradient(180deg, var(--primary), #024b8f);
+      color:var(--white);
+      border:1px solid rgba(255,255,255,.06);
+      box-shadow:0 10px 22px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.04);
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, filter .2s ease;
+    }
+    .btn:hover{
+      transform:translateY(-3px) scale(1.02);
+      background:linear-gradient(180deg, var(--accent), #11b8ff);
+      color:#06213a;
+      box-shadow:0 18px 34px rgba(0,168,243,.22), 0 0 0 1px rgba(0,168,243,.25) inset;
+      filter:saturate(115%);
+    }
+    .btn:focus-visible{outline:none; box-shadow:var(--ring)}
+
+    .card:hover{
+      box-shadow: 0 0 0 1px rgba(0,168,243,.35) inset, 0 20px 46px rgba(0,0,0,.35), 0 0 24px var(--glow);
+      transform:translateY(-6px) scale(1.01);
+    }
+
+    /* ====== Footer ====== */
+    .footer{
+      border-top:1px solid rgba(0,168,243,.25);
+      text-align:center; padding:2rem 0; margin-top:2.2rem; color:var(--text); font-weight:600;
+    }
+
+    /* ====== Accessibility / Responsive ====== */
+    @media (max-width:640px){
+      .creator-chip{left:12px; top:12px; font-size:.85rem}
+      .about{padding:1.4rem}
+      .card{padding:1.35rem}
+      .btn{width:100%}
+    }
+    @media (prefers-reduced-motion: reduce){
+      html{scroll-behavior:auto}
+      .bg-animated, .title, .subtitle, .underline, .about, .card{animation:none}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated background & particles -->
+  <div class="bg-animated" aria-hidden="true"></div>
+  <div id="particles-js" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="main-header container" role="banner">
+    <div class="creator-chip">بواسطة: نشمي البلوي</div>
+    <h1 class="title">أعمال التحول الرقمي في الموارد البشرية</h1>
+    <p class="subtitle">
+      مبادرات ومنصات رقمية رفعت كفاءة التشغيل وجودة الخدمة بالاعتماد على الأتمتة والذكاء الاصطناعي والبيانات.
+    </p>
+    <div class="underline" aria-hidden="true"></div>
+  </header>
+
+  <main class="container" role="main">
+
+    <!-- About -->
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="section-title">عن التحول الرقمي في الموارد البشرية</h2>
+      <p>
+        نعيد ابتكار خدمات الموظفين عبر أتمتة الإجراءات، التكامل مع الأنظمة، وتوفير مؤشرات لحظية لدعم القرار.
+        النتيجة: تقليل الأخطاء، تسريع الإنجاز، وتعزيز تجربة الموظف.
+      </p>
+    </section>
+
+    <!-- Projects -->
+    <section aria-labelledby="projects-title">
+      <h2 id="projects-title" class="section-title">المشاريع المنفذة</h2>
+
+      <div class="grid">
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-file-signature"></i></div>
+          <h3>نماذج الموارد البشرية الرقمية</h3>
+          <p>موقع موحد للمباشرات، إقرارات السرية، وجميع النماذج الرسمية.</p>
+          <a class="btn" href="https://sites.google.com/view/tabuk2311?usp=sharing" target="_blank" rel="noopener">زيارة المشروع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-users-cog"></i></div>
+          <h3>بوابة الموارد البشرية</h3>
+          <p>منصة موحدة للخدمات والإجراءات مع لوحة تحكم وتقارير لحظية.</p>
+          <a class="btn" href="https://ctqlhgca.manus.space/" target="_blank" rel="noopener">زيارة المشروع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-sign-out-alt"></i></div>
+          <h3>نظام تحليل الاستقالات</h3>
+          <p>جمع وتحليل الأسباب لاستخراج توصيات لمعالجة التسرب وتحسين بيئة العمل.</p>
+          <a class="btn" href="https://gcgnmftm.manus.space" target="_blank" rel="noopener">زيارة المشروع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-chart-pie"></i></div>
+          <h3>داشبورد أعمال الموارد البشرية</h3>
+          <p>مؤشرات رئيسية وتفاعلات ذكية لقراءة الأداء واتخاذ القرار بسرعة.</p>
+          <a class="btn" href="https://rehpojlw.manus.space" target="_blank" rel="noopener">زيارة المشروع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fab fa-telegram-plane"></i></div>
+          <h3>بوت تلجرام الذكي</h3>
+          <p>إرسال واستقبال النماذج آليًا مع تتبع الطلبات وإشعارات فورية.</p>
+          <a class="btn" href="https://t.me/HrTabuk_bot" target="_blank" rel="noopener">@HrTabuk_bot <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-clinic-medical"></i></div>
+          <h3>ملف الموظفين للمراكز الصحية</h3>
+          <p>إدارة وتحديث بيانات المراكز الصحية ضمن نطاق المستشفى.</p>
+          <a class="btn" href="https://forms.gle/YCKmDyhckA3K1kfX8" target="_blank" rel="noopener">زيارة المشروع <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-tasks"></i></div>
+          <h3>لوحة متابعة العمليات</h3>
+          <p>متابعة سير المهام والتذاكر التشغيلية في الوقت الفعلي.</p>
+          <a class="btn" href="https://iblwz.github.io/nashmi/#" target="_blank" rel="noopener">زيارة لوحة المتابعة <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+        <article class="card">
+          <div class="icon"><i class="fas fa-clipboard-check"></i></div>
+          <h3>لوحة متابعة التكليفات</h3>
+          <p>تتبّع حركة التكليف الداخلي وقياس الفجوات الوظيفية.</p>
+          <a class="btn" href="https://iblwz.github.io/Na/" target="_blank" rel="noopener">زيارة لوحة التكليفات <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    &copy; 2025 | تم التطوير بواسطة نشمي البلوي
+  </footer>
+
+  <!-- Particles -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js",{
+      particles:{
+        number:{ value:80, density:{ enable:true, value_area:800 }},
+        color:{ value:"#00a8f3" },
+        shape:{ type:"circle" },
+        opacity:{ value:.5, random:true },
+        size:{ value:3, random:true },
+        line_linked:{ enable:true, distance:150, color:"#00509e", opacity:.4, width:1 },
+        move:{ enable:true, speed:2, out_mode:"out" }
+      },
+      interactivity:{
+        detect_on:"canvas",
+        events:{ onhover:{ enable:true, mode:"grab" }, onclick:{ enable:true, mode:"push" }, resize:true },
+        modes:{
+          grab:{ distance:140, line_linked:{ opacity:1 }},
+          bubble:{ distance:400, size:40, duration:2, opacity:8, speed:3 },
+          repulse:{ distance:200, duration:.4 },
+          push:{ particles_nb:4 }, remove:{ particles_nb:2 }
+        }
+      },
+      retina_detect:true
+    });
+  </script>
+</body>
+</html>
